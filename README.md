@@ -12,8 +12,6 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-The old static HTML files are still in this repo until the Next app is live.
-
 ## Scripts
 
 - `npm run dev` — start the Turbopack dev server
@@ -23,16 +21,7 @@ The old static HTML files are still in this repo until the Next app is live.
 
 ## Routes
 
-| Old file | New route |
-| --- | --- |
-| `index.html` | `/` |
-| `pricing.html` | `/pricing` |
-| `enrol.html` | `/enrol` |
-| `privacy.html` | `/privacy` |
-| `thanks.html` | `/thanks` |
-| `setup-payment.html` | `/setup-payment` |
-| `payment-saved.html` | `/payment-saved` |
-| — | `/tutors` |
+Old `.html` URLs still redirect to the matching Next routes, including `/setup-payment.html` and `/payment-saved.html`. Tutors sign in at `/tutors`.
 
 Images are served from the Supabase Storage bucket `Public`.
 

@@ -4,8 +4,11 @@ const nextConfig: NextConfig = {
   experimental: {
     agentFeedback: true,
   },
-  cacheComponents: true,
-  partialPrefetching: true,
+  serverExternalPackages: ["jose"],
+  // Cache Components require the Node.js runtime. Cloudflare Workers hang on
+  // this flag with the current OpenNext adapter, so keep both off for Workers.
+  cacheComponents: false,
+  partialPrefetching: false,
   images: {
     remotePatterns: [
       new URL(
@@ -36,3 +39,5 @@ const nextConfig: NextConfig = {
 };
 
 export default nextConfig;
+
+import('@opennextjs/cloudflare').then(m => m.initOpenNextCloudflareForDev());
