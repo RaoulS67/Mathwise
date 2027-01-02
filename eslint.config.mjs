@@ -12,11 +12,6 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
-    // Old static site files kept until the Next app is live.
-    "css/**",
-    "js/**",
-    "images/**",
-    "*.html",
   ]),
 ]);
 
