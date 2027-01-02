@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { Suspense } from "react";
 import { AdminDashboard } from "@/components/admin-dashboard";
 import { AdminLoginForm } from "@/components/admin-login-form";
@@ -23,6 +24,10 @@ async function AdminContent({
 }: {
   searchParams: Promise<{ week?: string; lesson?: string }>;
 }) {
+  // Wait for a real request before reading Worker secrets. A CI build without
+  // .env.local would otherwise prerender the "login unavailable" page.
+  await connection();
+
   if (!isAdminConfigured()) {
     return (
       <div className="thanks-card">
